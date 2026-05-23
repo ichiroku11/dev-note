@@ -41,17 +41,17 @@ erDiagram
 	- 5/6：振替休日
 
 ```sql
-drop table if exists BusinessDayRule;
-drop table if exists NonBusinessDay;
+drop table if exists dbo.BusinessDayRule;
+drop table if exists dbo.NonBusinessDay;
 
 -- 営業日ルール
-create table BusinessDayRule(
+create table dbo.BusinessDayRule(
     DayOfWeek tinyint,
     constraint PK_BusinessDayRule primary key(DayOfWeek)
 );
 
 -- 休業日
-create table NonBusinessDay(
+create table dbo.NonBusinessDay(
     Date date,
     DisplayName nvarchar(50)
     constraint PK_NonBusinessDay primary key(Date)
@@ -60,12 +60,12 @@ create table NonBusinessDay(
 -- 営業日ルール
 -- .NETのDayOfWeekとして扱う
 -- 月、火、水、木、金
-insert into BusinessDayRule
+insert into dbo.BusinessDayRule
 values (1), (2), (3), (4), (5);
 
 -- 休業日
 -- 2026年5月の祝日
-insert into NonBusinessDay
+insert into dbo.NonBusinessDay
 values
     ('2026-05-03', N'憲法記念日'),
     ('2026-05-04', N'みどりの日'),
@@ -101,13 +101,13 @@ select
         -- 営業日ルールに曜日が存在すること
         exists(
             select *
-            from BusinessDayRule
-            where BusinessDayRule.DayOfWeek = Calendar.DayOfWeek) and
+            from dbo.BusinessDayRule
+            where dbo.BusinessDayRule.DayOfWeek = Calendar.DayOfWeek) and
         -- 休業日に存在しないこと
         not exists(
             select *
-            from NonBusinessDay
-            where NonBusinessDay.Date = Calendar.Date
+            from dbo.NonBusinessDay
+            where dbo.NonBusinessDay.Date = Calendar.Date
         ) then 1
         else 0
     end as IsBusinessDay
