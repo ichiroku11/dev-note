@@ -4,30 +4,30 @@
 
 - 営業日や稼働日といった日付を管理する
 - 要件の簡略化のため、下記は一旦スコープ外とし扱わない
-	- 営業時間/稼働時間などの時間
-	- 特別な営業日
+    - 営業時間/稼働時間などの時間
+    - 特別な営業日
 
 ## データ構造
 
 - BusinessDayRule
-	- 営業日/稼働日の曜日を定義する
-		- .NETのDayOfWeekにあわせて、0:日曜日～6:土曜日
+    - 営業日/稼働日の曜日を定義する
+        - .NETのDayOfWeekにあわせて、0:日曜日～6:土曜日
 - NonBusinessDay
-	- 特別な休業日（祝日や振替休日）を定義する
+    - 特別な休業日（祝日や振替休日）を定義する
 
 ```mermaid
 ---
 title: 営業日/稼働日
 ---
 erDiagram
-	BusinessDayRule {
-		tinyint DayOfWeek PK "営業日の曜日"
-	}
+    BusinessDayRule {
+        tinyint DayOfWeek PK "営業日の曜日"
+    }
 
-	NonBusinessDay {
-		date Date PK "日付"
-		nvarchar(50) DisplayName "表示名"
-	}
+    NonBusinessDay {
+        date Date PK "日付"
+        nvarchar(50) DisplayName "表示名"
+    }
 ```
 
 ## サンプルデータ
@@ -36,10 +36,10 @@ erDiagram
 - 平日（月曜～金曜）は営業日とする
 - 2026年5月の営業日一覧を取得する
 - 2026年5月の祝日は下記
-	- 5/3：憲法記念日
-	- 5/4：みどりの日
-	- 5/5：こどもの日
-	- 5/6：振替休日
+    - 5/3：憲法記念日
+    - 5/4：みどりの日
+    - 5/5：こどもの日
+    - 5/6：振替休日
 
 ```sql
 drop table if exists dbo.BusinessDayRule;
