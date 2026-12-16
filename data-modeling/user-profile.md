@@ -23,7 +23,7 @@ erDiagram
 
     User {
         bigint Id PK
-        datetime2(0) CreatedAt
+        datetime2 CreatedAt
     }
 
     UserProfile {
@@ -32,7 +32,7 @@ erDiagram
         int Revision
         nvarchar(50) FamilyName
         nvarchar(50) GivenName
-        datetime2(0) CreatedAt
+        datetime2 CreatedAt
     }
 ```
 
@@ -45,7 +45,7 @@ drop table if exists dbo.[User];
 -- ユーザー
 create table dbo.[User] (
     Id bigint not null,
-    CreatedAt datetime2(0) not null,
+    CreatedAt datetime2 not null,
 
     constraint PK_User primary key (Id)
 );
@@ -57,7 +57,7 @@ create table dbo.UserProfile (
     Revision int not null,
     FamilyName nvarchar(50) not null,
     GivenName nvarchar(50) not null,
-    CreatedAt datetime2(0) not null,
+    CreatedAt datetime2 not null,
 
     constraint PK_UserProfile primary key (Id),
     constraint FK_UserProfile_User foreign key (UserId) references dbo.[User](Id),
